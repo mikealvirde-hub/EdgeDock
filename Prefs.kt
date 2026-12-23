@@ -13,6 +13,7 @@ object Prefs {
     const val KEY_VERTICAL = "vertical_pct"
     const val KEY_ALPHA = "idle_alpha"
     const val KEY_STYLE_PILL = "style_pill"
+    const val KEY_ICON_SIZE = "icon_size_dp"
     const val KEY_APPS = "pinned_apps"
 
     const val ACCENT_CYAN = 0
@@ -57,17 +58,24 @@ object Prefs {
     }
 
     fun getIdleAlpha(context: Context): Int =
-        sp(context).getInt(KEY_ALPHA, 70).coerceIn(20, 100)
+        sp(context).getInt(KEY_ALPHA, 85).coerceIn(25, 100)
 
     fun setIdleAlpha(context: Context, alpha: Int) {
-        sp(context).edit().putInt(KEY_ALPHA, alpha.coerceIn(20, 100)).apply()
+        sp(context).edit().putInt(KEY_ALPHA, alpha.coerceIn(25, 100)).apply()
     }
 
     fun isStylePill(context: Context): Boolean =
-        sp(context).getBoolean(KEY_STYLE_PILL, false)
+        sp(context).getBoolean(KEY_STYLE_PILL, true)
 
     fun setStylePill(context: Context, pill: Boolean) {
         sp(context).edit().putBoolean(KEY_STYLE_PILL, pill).apply()
+    }
+
+    fun getIconSizeDp(context: Context): Int =
+        sp(context).getInt(KEY_ICON_SIZE, 62).coerceIn(44, 84)
+
+    fun setIconSizeDp(context: Context, dpSize: Int) {
+        sp(context).edit().putInt(KEY_ICON_SIZE, dpSize.coerceIn(44, 84)).apply()
     }
 
     fun getPinnedApps(context: Context): List<String> {

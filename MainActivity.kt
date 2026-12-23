@@ -135,7 +135,7 @@ class MainActivity : Activity() {
         permCard.addView(toggleRow)
 
         permCard.addView(TextView(this).apply {
-            text = "Se oculta al 100% al abrir cualquier app o juego (0 RAM en ventanas)."
+            text = "Permanece fija en tu pantalla de inicio y se oculta al 100% al abrir cualquier app o juego."
             textSize = 12f
             setTextColor(Color.parseColor("#94A3B8"))
             setPadding(0, dp(6), 0, dp(10))
@@ -272,6 +272,29 @@ class MainActivity : Activity() {
         })
         styleCard.addView(sideRow)
 
+        // Tamaño de iconos y pestaña
+        val sizeVal = TextView(this).apply {
+            text = "TAMAÑO DE ICONOS Y PESTAÑA: ${Prefs.getIconSizeDp(this@MainActivity)}dp"
+            textSize = 11f
+            letterSpacing = 0.08f
+            setTextColor(Color.parseColor("#94A3B8"))
+        }
+        styleCard.addView(sizeVal)
+        styleCard.addView(SeekBar(this).apply {
+            max = 40
+            progress = (Prefs.getIconSizeDp(this@MainActivity) - 44).coerceIn(0, 40)
+            setPadding(0, dp(6), 0, dp(12))
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) {
+                    val dpSize = p + 44
+                    sizeVal.text = "TAMAÑO DE ICONOS Y PESTAÑA: ${dpSize}dp"
+                    if (fromUser) Prefs.setIconSizeDp(this@MainActivity, dpSize)
+                }
+                override fun onStartTrackingTouch(sb: SeekBar?) {}
+                override fun onStopTrackingTouch(sb: SeekBar?) {}
+            })
+        })
+
         // Altura vertical
         val vertVal = TextView(this).apply {
             text = "ALTURA VERTICAL: ${Prefs.getVerticalPercent(this@MainActivity)}%"
@@ -304,12 +327,12 @@ class MainActivity : Activity() {
         }
         styleCard.addView(alphaVal)
         styleCard.addView(SeekBar(this).apply {
-            max = 80
-            progress = (Prefs.getIdleAlpha(this@MainActivity) - 20).coerceIn(0, 80)
+            max = 75
+            progress = (Prefs.getIdleAlpha(this@MainActivity) - 25).coerceIn(0, 75)
             setPadding(0, dp(6), 0, dp(4))
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) {
-                    val a = p + 20
+                    val a = p + 25
                     alphaVal.text = "OPACIDAD EN REPOSO: $a%"
                     if (fromUser) Prefs.setIdleAlpha(this@MainActivity, a)
                 }
@@ -322,7 +345,7 @@ class MainActivity : Activity() {
 
         // Footer
         rootLayout.addView(TextView(this).apply {
-            text = "EdgeDock v1.0 • Modo Cero RAM • creador: Mike 🐻"
+            text = "EdgeDock v1.1 • Modo Cero RAM • creador: Mike 🐻"
             textSize = 11f
             gravity = Gravity.CENTER
             setTextColor(Color.parseColor("#475569"))
