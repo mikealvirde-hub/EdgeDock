@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EdgeDock</string>
+    <string name="accessibility_desc">Muestra la pestaña rápida en la pantalla de inicio y la oculta al 100% al abrir cualquier app o juego sin consumir RAM.</string>
+</resources>
